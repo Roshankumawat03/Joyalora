@@ -1,0 +1,179 @@
+{% extends "base.html" %}
+{% block title %}Joyalora — Influencer Marketing Agency{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section with Social Media Carousel -->
+<section class="hero" id="home">
+    <div class="hero-bg-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+    <div class="carousel-container">
+        <div class="hero-headline">
+            <p class="hero-tagline">INDIA'S PREMIER</p>
+            <h1 class="hero-title">Creator-Led <br><span class="gradient-text">Marketing Agency</span></h1>
+            <p class="hero-subtitle">500+ Creators · 40+ Brands · 900+ Content Pieces</p>
+        </div>
+        <div class="carousel" id="carousel"></div>
+        <div class="carousel-controls">
+            <button class="carousel-btn" id="prevBtn">&#8249;</button>
+            <div class="carousel-indicators" id="indicators"></div>
+            <button class="carousel-btn" id="nextBtn">&#8250;</button>
+        </div>
+    </div>
+</section>
+
+<!-- About Section -->
+<section class="philosophy-section" id="about">
+    <div class="philosophy-container">
+        <div class="prism-line"></div>
+        <h2 class="philosophy-headline">Refracting Ideas<br>Into Reality</h2>
+        <p class="philosophy-subheading">
+            At Joyalora, we help brands grow through creator-led storytelling that feels real, relatable, and result-driven. From influencer campaigns to high-impact UGC videos, we bring ideas to life through creators who understand your audience.
+        </p>
+        <div class="philosophy-pillars">
+            <div class="pillar">
+                <div class="pillar-icon">💎</div>
+                <h3 class="pillar-title">STRATEGY</h3>
+                <p class="pillar-description">We craft data-driven influencer strategies that match your brand goals, target audience, and content style to deliver real results.</p>
+            </div>
+            <div class="pillar">
+                <div class="pillar-icon">🔬</div>
+                <h3 class="pillar-title">CREATOR MATCHING</h3>
+                <p class="pillar-description">Our network of 500+ beauty, fashion & lifestyle creators ensures perfect matchmaking based on niche, engagement and brand fit.</p>
+            </div>
+            <div class="pillar">
+                <div class="pillar-icon">∞</div>
+                <h3 class="pillar-title">CONTENT DELIVERY</h3>
+                <p class="pillar-description">From UGC videos to GRWM reels and product reviews, we ensure timely delivery of high-quality, platform-ready content.</p>
+            </div>
+        </div>
+        <div class="philosophy-particles" id="particles"></div>
+    </div>
+</section>
+
+<!-- Stats Section -->
+<section class="stats-section" id="stats">
+    <div class="section-header">
+        <h2 class="section-title">Performance Metrics</h2>
+        <p class="section-subtitle">Real results, verified numbers, measurable impact</p>
+    </div>
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon">🚀</div>
+            <div class="stat-number" data-target="500">0</div>
+            <div class="stat-label">CREATORS ONBOARD</div>
+            <p class="stat-description">Verified beauty, fashion & lifestyle influencers across India.</p>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">⚡</div>
+            <div class="stat-number" data-target="40">0</div>
+            <div class="stat-label">BRANDS SERVED</div>
+            <p class="stat-description">Trusted by emerging and established D2C & beauty brands.</p>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">🏆</div>
+            <div class="stat-number" data-target="900">0</div>
+            <div class="stat-label">CONTENT PIECES</div>
+            <p class="stat-description">UGC videos, GRWM reels, product demos delivered on time.</p>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">💎</div>
+            <div class="stat-number" data-target="5">0</div>
+            <div class="stat-label">MILLION+ REACH</div>
+            <p class="stat-description">Total audience reach generated across all campaigns.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Services Section -->
+<section class="services-section" id="services">
+    <div class="services-container">
+        <div class="section-header">
+            <h2 class="section-title">Our Services</h2>
+            <p class="section-subtitle">Everything your brand needs to grow in the digital age</p>
+        </div>
+        <div class="services-grid">
+            {% for service in services %}
+            <a href="{{ url_for('service_detail', slug=service.slug) }}" class="service-card" style="--card-color: {{ service.color }}">
+                <div class="service-card-glow"></div>
+                <div class="service-card-inner">
+                    <div class="service-icon">{{ service.icon }}</div>
+                    <h3 class="service-title">{{ service.title }}</h3>
+                    <p class="service-tagline">{{ service.tagline }}</p>
+                    <div class="service-arrow">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="service-card-border"></div>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Brands Section -->
+<section class="brands-section" id="brands">
+    <div class="section-header">
+        <h2 class="section-title">Brands We've Worked With</h2>
+        <p class="section-subtitle">Trusted by companies who value performance-driven influencer marketing</p>
+    </div>
+    <div class="brands-grid" id="brandsGrid"></div>
+</section>
+
+<!-- Contact Section -->
+<section class="contact-section" id="contact">
+    <div class="section-header">
+        <h2 class="section-title">Initialize Connection</h2>
+    </div>
+    <div class="contact-container">
+        <div class="contact-info">
+            <a href="https://maps.app.goo.gl/hvnXUhXFKwt5zB3z6" target="_blank" class="info-item">
+                <div class="info-icon">📍</div>
+                <div class="info-text">
+                    <h4>Location</h4>
+                    <p>Mansarovar, Jaipur, Rajasthan 302020</p>
+                </div>
+            </a>
+            <a href="mailto:joyalora0@gmail.com" class="info-item">
+                <div class="info-icon">📧</div>
+                <div class="info-text">
+                    <h4>Email</h4>
+                    <p>joyalora0@gmail.com</p>
+                </div>
+            </a>
+            <a href="tel:+919799500274" class="info-item">
+                <div class="info-icon">📱</div>
+                <div class="info-text">
+                    <h4>Phone</h4>
+                    <p>+91 9799500274</p>
+                </div>
+            </a>
+        </div>
+        <form class="contact-form" id="contactForm" action="/contact" method="POST">
+            <div class="form-group">
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            <div class="form-group">
+                <label for="subject">Subject</label>
+                <input type="text" id="subject" name="subject" required>
+            </div>
+            <div class="form-group">
+                <label for="message">Message</label>
+                <textarea id="message" name="message" required></textarea>
+            </div>
+            <button type="submit" class="submit-btn">Transmit Message</button>
+        </form>
+    </div>
+</section>
+
+{% endblock %}

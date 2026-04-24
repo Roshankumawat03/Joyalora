@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block title %}{{ service.title }}{% endblock %}
+
+{% block content %}
+
+<!-- Service Hero -->
+<section class="svc-hero" style="--svc-color: {{ service.color }}">
+    <div class="svc-hero-bg">
+        <div class="svc-orb svc-orb-1"></div>
+        <div class="svc-orb svc-orb-2"></div>
+    </div>
+    <div class="svc-hero-content">
+        <a href="{{ url_for('index') }}#services" class="back-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+            All Services
+        </a>
+        <div class="svc-hero-main">
+            <div class="svc-icon-wrap">
+                <span class="svc-big-icon">{{ service.icon }}</span>
+            </div>
+            <div class="svc-hero-text">
+                <p class="svc-tagline-top">— {{ service.tagline }}</p>
+                <h1 class="svc-title">{{ service.title }}</h1>
+                <p class="svc-hero-desc">{{ service.hero_desc }}</p>
+                <a href="{{ url_for('index') }}#contact" class="svc-cta-btn">{{ service.cta }} →</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Service Thumbnail / Visual Banner -->
+<section class="svc-visual">
+    <div class="svc-visual-inner">
+        <div class="svc-thumbnail-wrap">
+            <div class="svc-thumbnail-placeholder" style="--svc-color: {{ service.color }}">
+                <span class="thumb-icon">{{ service.icon }}</span>
+                <span class="thumb-title">{{ service.title }}</span>
+            </div>
+        </div>
+        <div class="svc-stat-bar">
+            {% for tech in service.tech_stack %}
+            <span class="tech-pill" style="--svc-color: {{ service.color }}">{{ tech }}</span>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Features Grid -->
+<section class="svc-features">
+    <div class="svc-features-container">
+        <h2 class="svc-section-title">What's Included</h2>
+        <div class="svc-features-grid">
+            {% for feature in service.features %}
+            <div class="feature-card" style="--svc-color: {{ service.color }}">
+                <div class="feature-icon">{{ feature.icon }}</div>
+                <h3 class="feature-title">{{ feature.title }}</h3>
+                <p class="feature-desc">{{ feature.desc }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Process Section -->
+<section class="svc-process">
+    <div class="svc-process-container">
+        <h2 class="svc-section-title">Our Process</h2>
+        <div class="svc-process-steps">
+            {% for step in service.process %}
+            <div class="process-step" style="--svc-color: {{ service.color }}">
+                <div class="step-num">{{ step.step }}</div>
+                <div class="step-connector"></div>
+                <div class="step-content">
+                    <h3 class="step-title">{{ step.title }}</h3>
+                    <p class="step-desc">{{ step.desc }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="svc-cta-section" style="--svc-color: {{ service.color }}">
+    <div class="svc-cta-inner">
+        <h2 class="svc-cta-title">Ready to get started?</h2>
+        <p class="svc-cta-sub">Let's talk about how {{ service.title }} can transform your brand.</p>
+        <a href="{{ url_for('index') }}#contact" class="svc-cta-btn-large">{{ service.cta }} →</a>
+    </div>
+</section>
+
+{% endblock %}
