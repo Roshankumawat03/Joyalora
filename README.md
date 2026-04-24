@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Joyalora — Flask Website
 
 ## Setup
@@ -59,3 +60,7 @@ Edit the `SERVICES` dictionary in `app.py` to update:
 - Process steps
 - Tech stack / platforms used
 - CTA button text
+=======
+# Joyalora
+In this repository i will put my joylora api task
+>>>>>>> 256cf87a8e871de8b25992aab2f2a3017d45144b
